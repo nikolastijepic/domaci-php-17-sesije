@@ -16,11 +16,11 @@ $lozinka = $_POST['lozinka'];
 
 $rezultat = $baza->query("SELECT * FROM korisnici WHERE email = '$email'");
 
-if($rezultat->num_rows == 1) {
+if($rezultat->num_rows === 1) {
     $korisnik = $rezultat->fetch_assoc();
     $verifikovanaLozinka = password_verify($lozinka, $korisnik['lozinka']);
     
-    if($verifikovanaLozinka) {
+    if($verifikovanaLozinka === true) {
         $_SESSION['email'] = $korisnik['email'];
         header("Location: ../index.php");
         exit;
